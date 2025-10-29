@@ -6,6 +6,32 @@
         1. Jiggles the mouse so that the computer doesn't go to sleep
 """
 
+import pyautogui
+import time
+
+def jiggle_mouse():
+    """Jiggles the mouse to keep the computer awake"""
+    print("Mouse jiggler started! Press Ctrl+C to stop.")
+    
+    try:
+        while True:
+            # Get current mouse position
+            current_x, current_y = pyautogui.position()
+            
+            # Move mouse 100 pixels and back
+            pyautogui.moveRel(100, 0, duration=0.1)  # Move right 100 pixels
+            pyautogui.moveRel(-100, 0, duration=0.1)  # Move back left 100 pixels
+            
+            # Wait 5 seconds before next jiggle
+            time.sleep(5)
+            
+    except KeyboardInterrupt:
+        print("\nMouse jiggler stopped!")
+
+# Run the program
+if __name__ == "__main__":
+    jiggle_mouse()
+
 
 # 02 Create a python program that asks the user for a URL and downloads the corresponding video in the lowest quality. Use a reliable library and no APIs.
 """ 
